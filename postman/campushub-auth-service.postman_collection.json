@@ -1,0 +1,188 @@
+{
+    "info": {
+        "name": "CampusHub Auth Service",
+        "_postman_id": "b34e8579-246e-41f8-9a25-9ec4826b52c0",
+        "description": "CampusHub Authentication & User Service API Collection (Registration, Login, Token Validation, Health, User Profile)",
+        "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+    },
+    "variable": [
+        {
+            "key": "baseUrl",
+            "value": "http://localhost:8002",
+            "type": "string"
+        },
+        {
+            "key": "token",
+            "value": "",
+            "type": "string"
+        },
+        {
+            "key": "userId",
+            "value": "1",
+            "type": "string"
+        }
+    ],
+    "item": [
+        {
+            "name": "Health Check",
+            "request": {
+                "method": "GET",
+                "header": [],
+                "url": {
+                    "raw": "{{baseUrl}}/health",
+                    "host": [
+                        "{{baseUrl}}"
+                    ],
+                    "path": [
+                        "health"
+                    ]
+                },
+                "description": "Servisin saglik durumunu ve surumunu kontrol eder."
+            }
+        },
+        {
+            "name": "Register Student",
+            "event": [
+                {
+                    "listen": "test",
+                    "script": {
+                        "exec": [
+                            "var jsonData = pm.response.json();",
+                            "if (jsonData.id) {",
+                            "    pm.collectionVariables.set('userId', jsonData.id);",
+                            "}"
+                        ],
+                        "type": "text/javascript"
+                    }
+                }
+            ],
+            "request": {
+                "method": "POST",
+                "header": [
+                    {
+                        "key": "Content-Type",
+                        "value": "application/json"
+                    }
+                ],
+                "body": {
+                    "mode": "raw",
+                    "raw": "{\n    \"name\": \"Ahmet Yılmaz\",\n    \"email\": \"ahmet.yilmaz@campushub.edu\",\n    \"password\": \"password123\"\n}"
+                },
+                "url": {
+                    "raw": "{{baseUrl}}/auth/register",
+                    "host": [
+                        "{{baseUrl}}"
+                    ],
+                    "path": [
+                        "auth",
+                        "register"
+                    ]
+                },
+                "description": "Yeni bir ogrenci kaydi olusturur (Rol otomatik STUDENT atanir)."
+            }
+        },
+        {
+            "name": "Login",
+            "event": [
+                {
+                    "listen": "test",
+                    "script": {
+                        "exec": [
+                            "var jsonData = pm.response.json();",
+                            "if (jsonData.token) {",
+                            "    pm.collectionVariables.set('token', jsonData.token);",
+                            "}",
+                            "if (jsonData.userId) {",
+                            "    pm.collectionVariables.set('userId', jsonData.userId);",
+                            "}"
+                        ],
+                        "type": "text/javascript"
+                    }
+                }
+            ],
+            "request": {
+                "method": "POST",
+                "header": [
+                    {
+                        "key": "Content-Type",
+                        "value": "application/json"
+                    }
+                ],
+                "body": {
+                    "mode": "raw",
+                    "raw": "{\n    \"email\": \"ahmet.yilmaz@campushub.edu\",\n    \"password\": \"password123\"\n}"
+                },
+                "url": {
+                    "raw": "{{baseUrl}}/auth/login",
+                    "host": [
+                        "{{baseUrl}}"
+                    ],
+                    "path": [
+                        "auth",
+                        "login"
+                    ]
+                },
+                "description": "Kullanici girisi yapar ve JWT token dondurur."
+            }
+        },
+        {
+            "name": "Validate Token",
+            "request": {
+                "method": "GET",
+                "header": [
+                    {
+                        "key": "Authorization",
+                        "value": "Bearer {{token}}"
+                    }
+                ],
+                "url": {
+                    "raw": "{{baseUrl}}/auth/validate",
+                    "host": [
+                        "{{baseUrl}}"
+                    ],
+                    "path": [
+                        "auth",
+                        "validate"
+                    ]
+                },
+                "description": "JWT token'in gecerliligini dogrular ve kullanici claim'lerini (userId, email, role) dondurur."
+            }
+        },
+        {
+            "name": "Get User By ID",
+            "request": {
+                "method": "GET",
+                "header": [],
+                "url": {
+                    "raw": "{{baseUrl}}/users/{{userId}}",
+                    "host": [
+                        "{{baseUrl}}"
+                    ],
+                    "path": [
+                        "users",
+                        "{{userId}}"
+                    ]
+                },
+                "description": "Belirtilen ID'ye sahip kullanicinin profil bilgilerini dondurur."
+            }
+        },
+        {
+            "name": "Swagger OpenAPI Docs",
+            "request": {
+                "method": "GET",
+                "header": [],
+                "url": {
+                    "raw": "{{baseUrl}}/v3/api-docs",
+                    "host": [
+                        "{{baseUrl}}"
+                    ],
+                    "path": [
+                        "v3",
+                        "api-docs"
+                    ]
+                },
+                "description": "OpenAPI / Swagger JSON semasini dondurur."
+            }
+        }
+    ]
+}
