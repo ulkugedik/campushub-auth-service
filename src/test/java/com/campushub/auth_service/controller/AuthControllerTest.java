@@ -28,6 +28,16 @@ class AuthControllerTest {
     private ObjectMapper objectMapper;
 
     @Test
+    @DisplayName("GET / root basarili yanit donmeli")
+    void testRootEndpoint() throws Exception {
+        mockMvc.perform(get("/"))
+                .andExpect(status().isOk())
+                .andExpect(jsonPath("$.status").value("UP"))
+                .andExpect(jsonPath("$.service").value("auth-service"))
+                .andExpect(jsonPath("$.docs").value("/swagger-ui.html"));
+    }
+
+    @Test
     @DisplayName("GET /health basarili yanit donmeli")
     void testHealthEndpoint() throws Exception {
         mockMvc.perform(get("/health"))

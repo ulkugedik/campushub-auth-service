@@ -10,6 +10,16 @@ import java.util.Map;
 @RestController
 public class HealthController {
 
+    @GetMapping("/")
+    public ResponseEntity<Object> root() {
+        Map<String, String> response = new HashMap<>();
+        response.put("service", "auth-service");
+        response.put("status", "UP");
+        response.put("version", "1.0.0");
+        response.put("docs", "/swagger-ui.html");
+        return ResponseEntity.ok(response);
+    }
+
     @GetMapping("/health")
     public ResponseEntity<Object> health() {
         Map<String, String> response = new HashMap<>();
