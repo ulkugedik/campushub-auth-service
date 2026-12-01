@@ -34,6 +34,7 @@ public class SecurityConfig {
             .authorizeHttpRequests(auth -> auth
                 .requestMatchers(
                     "/",
+                    "/favicon.ico",
                     "/error",
                     "/auth/**",
                     "/users/**",

@@ -20,6 +20,11 @@ public class HealthController {
         return ResponseEntity.ok(response);
     }
 
+    @GetMapping("/favicon.ico")
+    public ResponseEntity<Void> favicon() {
+        return ResponseEntity.noContent().build();
+    }
+
     @GetMapping("/health")
     public ResponseEntity<Object> health() {
         Map<String, String> response = new HashMap<>();

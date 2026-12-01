@@ -38,6 +38,13 @@ class AuthControllerTest {
     }
 
     @Test
+    @DisplayName("GET /favicon.ico 204 No Content donmeli")
+    void testFaviconEndpoint() throws Exception {
+        mockMvc.perform(get("/favicon.ico"))
+                .andExpect(status().isNoContent());
+    }
+
+    @Test
     @DisplayName("GET /health basarili yanit donmeli")
     void testHealthEndpoint() throws Exception {
         mockMvc.perform(get("/health"))
